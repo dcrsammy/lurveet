@@ -12,7 +12,7 @@ const demo: Product[] = [['spiral-dress','The spiral dress','Dresses',24500,'spi
 export async function getProducts(): Promise<Product[]> {
   if (!supabase) return demo
   const { data, error } = await supabase.from('products').select('*').eq('active', true).order('created_at', { ascending: false })
-  if (error) throw new Error(error.message)
+  if (error) { console.error('Supabase products:', error.message); return [] }
   return data as Product[]
 }
 export const gbp = (p: number) => '£' + (p / 100).toFixed(p % 100 ? 2 : 0)
