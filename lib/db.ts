@@ -1,0 +1,18 @@
+import { createClient } from '@supabase/supabase-js'
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+export const supabase = url && anon ? createClient(url, anon) : null
+
+export type Product = { id: string; slug: string; name: string; category: string; description: string; price_pence: number; image_url: string; sizes: string[] }
+const sizes = ['8','10','12','14','16','18','20']
+// Shown only until Supabase is connected
+const demo: Product[] = [['spiral-dress','The spiral dress','Dresses',24500,'spiral'],['stripe-bodice','The stripe bodice','Sets',19500,'stripe'],['winter-layer','The winter layer','Layers',38000,'layer']]
+  .map(([slug,name,category,price,img]) => ({ id: slug as string, slug: slug as string, name: name as string, category: category as string, description: '', price_pence: price as number, image_url: `/img/${img}.jpg`, sizes }))
+
+export async function getProducts(): Promise<Product[]> {
+  if (!supabase) return demo
+  const { data, error } = await supabase.from('products').select('*').eq('active', true).order('created_at', { ascending: false })
+  if (error) throw new Error(error.message)
+  return data as Product[]
+}
+export const gbp = (p: number) => '£' + (p / 100).toFixed(p % 100 ? 2 : 0)

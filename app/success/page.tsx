@@ -1,0 +1,10 @@
+import Stripe from 'stripe'
+import Link from 'next/link'
+import Clear from './Clear'
+export const dynamic = 'force-dynamic'
+export default async function Page({ searchParams }: { searchParams: Promise<{ session_id?: string }> }) {
+  const { session_id } = await searchParams; const sk = process.env.STRIPE_SECRET_KEY
+  let paid = false
+  if (session_id && sk) try { paid = (await new Stripe(sk, { httpClient: Stripe.createFetchHttpClient() }).checkout.sessions.retrieve(session_id)).payment_status === 'paid' } catch {}
+  return <main className="pad">{paid ? <><Clear /><h1>Thank you, your order is confirmed</h1></> : <><h1>We couldn’t confirm a payment</h1><p>If money left your account, contact us before ordering again.</p></>}<p><Link className="btn" href="/shop">Back to the shop</Link></p></main>
+}

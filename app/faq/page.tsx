@@ -1,0 +1,3 @@
+export const metadata = { title: "Questions" }
+const html = "<div class=\"faq\" id=\"faq\"><h2>Before you order</h2><div><details><summary>Where do you ship?</summary><p>Delivery areas and costs will be listed here.</p></details><details><summary>Can I have a piece made to my measurements?</summary><p>Her answer on made-to-measure goes here.</p></details><details><summary>How long does an order take?</summary><p>Her making and delivery times go here.</p></details><details><summary>Can I return an item?</summary><p>The returns policy goes here.</p></details></div></div>\n"
+export default function Page() { return <div dangerouslySetInnerHTML={{ __html: html }} /> }

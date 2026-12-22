@@ -1,0 +1,3 @@
+export const metadata = { title: "Size guide" }
+const html = "<main class=\"pad\"><h1>Size guide</h1><p class=\"note\">Add her real measurements in centimetres before launch.</p><table><tr><th>UK size</th><th>Bust</th><th>Waist</th><th>Hips</th></tr><tr><td>8</td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td></tr><tr><td>12</td><td></td><td></td><td></td></tr><tr><td>14</td><td></td><td></td><td></td></tr><tr><td>16</td><td></td><td></td><td></td></tr><tr><td>18</td><td></td><td></td><td></td></tr><tr><td>20</td><td></td><td></td><td></td></tr></table></main>"
+export default function Page() { return <div dangerouslySetInnerHTML={{ __html: html }} /> }
