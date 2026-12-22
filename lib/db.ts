@@ -1,7 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-export const supabase = url && anon ? createClient(url, anon) : null
+import { SUPABASE_URL, SUPABASE_KEY } from './config'
+export const supabase = SUPABASE_URL && SUPABASE_KEY ? createClient(SUPABASE_URL, SUPABASE_KEY) : null
 
 export type Product = { id: string; slug: string; name: string; category: string; description: string; price_pence: number; image_url: string; sizes: string[] }
 const sizes = ['8','10','12','14','16','18','20']

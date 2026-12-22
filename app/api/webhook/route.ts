@@ -1,9 +1,10 @@
 import { createClient } from '@supabase/supabase-js'
 import Stripe from 'stripe'
+import { SUPABASE_URL as url } from '../../../lib/config'
 
 export async function POST(req: Request) {
-  const { NEXT_PUBLIC_SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: service, STRIPE_SECRET_KEY: sk, STRIPE_WEBHOOK_SECRET: wh, RESEND_API_KEY, EMAIL_FROM, SHOP_EMAIL } = process.env
-  if (!url || !service || !sk || !wh) return new Response('Not configured', { status: 503 })
+  const { SUPABASE_SERVICE_ROLE_KEY: service, STRIPE_SECRET_KEY: sk, STRIPE_WEBHOOK_SECRET: wh, RESEND_API_KEY, EMAIL_FROM, SHOP_EMAIL } = process.env
+  if (!service || !sk || !wh) return new Response('Not configured', { status: 503 })
   const stripe = new Stripe(sk, { httpClient: Stripe.createFetchHttpClient() })
   let event: Stripe.Event
   try {

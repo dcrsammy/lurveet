@@ -1,9 +1,10 @@
 import { createClient } from '@supabase/supabase-js'
 import Stripe from 'stripe'
+import { SUPABASE_URL as url, SITE_URL as site, DELIVERY_PENCE } from '../../../lib/config'
 
 export async function POST(req: Request) {
-  const { NEXT_PUBLIC_SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: service, STRIPE_SECRET_KEY: sk, SITE_URL: site, DELIVERY_PENCE } = process.env
-  if (!url || !service || !sk || !site) return Response.json({ error: 'Checkout is not connected yet.' }, { status: 503 })
+  const { SUPABASE_SERVICE_ROLE_KEY: service, STRIPE_SECRET_KEY: sk } = process.env
+  if (!service || !sk) return Response.json({ error: 'Checkout is not connected yet.' }, { status: 503 })
   const body = await req.json().catch(() => null) as { lines?: { slug: string; size: string; q: number }[] } | null
   const lines = body?.lines
   if (!Array.isArray(lines) || !lines.length || lines.length > 30) return Response.json({ error: 'Your bag is empty.' }, { status: 400 })
@@ -21,7 +22,7 @@ export async function POST(req: Request) {
   }
   const token = req.headers.get('authorization')?.replace('Bearer ', '')
   const user = token ? (await db.auth.getUser(token)).data.user : null
-  const delivery = Number(DELIVERY_PENCE || 0)
+  const delivery = DELIVERY_PENCE
   const total = items.reduce((s, i) => s + i.q * i.price_pence, delivery)
 
   const { data: order, error: oe } = await db.from('orders').insert({ user_id: user?.id ?? null, email: user?.email ?? null, items, total_pence: total }).select('id').single()
