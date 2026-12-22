@@ -1,3 +1,9 @@
-export const metadata = { title: "Size guide" }
-const html = "<main class=\"pad\"><h1>Size guide</h1><p class=\"note\">Add her real measurements in centimetres before launch.</p><table><tr><th>UK size</th><th>Bust</th><th>Waist</th><th>Hips</th></tr><tr><td>8</td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td></tr><tr><td>12</td><td></td><td></td><td></td></tr><tr><td>14</td><td></td><td></td><td></td></tr><tr><td>16</td><td></td><td></td><td></td></tr><tr><td>18</td><td></td><td></td><td></td></tr><tr><td>20</td><td></td><td></td><td></td></tr></table></main>"
-export default function Page() { return <div dangerouslySetInnerHTML={{ __html: html }} /> }
+import { getContent } from '@/lib/site'
+export const metadata = { title: 'Size guide' }
+export default async function Page() {
+  const c = await getContent()
+  const rows = c.sizes_table.split('\n').filter(r => r.trim()).map(r => r.split(','))
+  return <main className="pad"><h1>Size guide</h1><p>{c.sizes_note}</p><table><tbody>
+    <tr><th>UK size</th><th>Bust</th><th>Waist</th><th>Hips</th></tr>
+    {rows.map((r, i) => <tr key={i}>{[0, 1, 2, 3].map(k => <td key={k}>{r[k]?.trim()}</td>)}</tr>)}</tbody></table></main>
+}

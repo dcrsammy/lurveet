@@ -1,0 +1,49 @@
+import { DELIVERY_PENCE } from './config'
+
+// Every editable word, photo and setting. These are the defaults until she saves her own.
+export const defaults = {
+  announcement: 'Delivering across the UK',
+  delivery_pounds: String(DELIVERY_PENCE / 100),
+  hero_title: 'Never one to be overlooked',
+  hero_text: 'African print, cut for British days and special evenings.',
+  hero_button: 'Shop the collection',
+  hero_button_2: 'Our story',
+  hero_image: '/img/hero.jpg',
+  marquee: 'Lurveet ◎ Worn with presence',
+  products_heading: 'New in',
+  quote: 'Wear the print. Let the room catch up.',
+  about_title: 'About Lurveet',
+  about_body: 'Lurveet brings bold African print into British wardrobes.',
+  about_image: '/img/hero.jpg',
+  contact_body: 'Our contact details are coming soon.',
+  email: '', phone: '', whatsapp: '', instagram: '', tiktok: '',
+  faq: [
+    { q: 'Where do you ship?', a: 'We deliver across the UK.' },
+    { q: 'Can I have a piece made to my measurements?', a: 'Details coming soon.' },
+    { q: 'How long does an order take?', a: 'Details coming soon.' },
+    { q: 'Can I return an item?', a: 'Details coming soon.' },
+  ],
+  sizes_note: 'Measurements in centimetres.',
+  sizes_table: '8,,,\n10,,,\n12,,,\n14,,,\n16,,,\n18,,,\n20,,,',
+  delivery_body: 'Delivery and returns details are coming soon.',
+  privacy_body: 'Our privacy policy is coming soon.',
+  terms_body: 'Our terms are coming soon.',
+  footer_line: 'African print, British life.',
+}
+export type Content = typeof defaults
+
+// Saved values win; anything missing or of the wrong type falls back to the default
+export function merge(data: unknown): Content {
+  const out = { ...defaults } as Record<string, unknown>
+  const d = (data ?? {}) as Record<string, unknown>
+  for (const k in defaults) {
+    const v = d[k]
+    if (k === 'faq') { if (Array.isArray(v)) out[k] = v }
+    else if (typeof v === 'string') out[k] = v
+  }
+  return out as Content
+}
+export const deliveryPence = (c: Content) => {
+  const n = Math.round(Number(c.delivery_pounds) * 100)
+  return Number.isFinite(n) && n >= 0 ? n : DELIVERY_PENCE
+}

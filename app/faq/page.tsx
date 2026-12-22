@@ -1,3 +1,6 @@
-export const metadata = { title: "Questions" }
-const html = "<div class=\"faq\" id=\"faq\"><h2>Before you order</h2><div><details><summary>Where do you ship?</summary><p>Delivery areas and costs will be listed here.</p></details><details><summary>Can I have a piece made to my measurements?</summary><p>Her answer on made-to-measure goes here.</p></details><details><summary>How long does an order take?</summary><p>Her making and delivery times go here.</p></details><details><summary>Can I return an item?</summary><p>The returns policy goes here.</p></details></div></div>\n"
-export default function Page() { return <div dangerouslySetInnerHTML={{ __html: html }} /> }
+import { getContent } from '@/lib/site'
+export const metadata = { title: 'Questions' }
+export default async function Page() {
+  const c = await getContent()
+  return <div className="faq"><h2>Before you order</h2><div>{c.faq.map((f, i) => <details key={i}><summary>{f.q}</summary><p style={{ whiteSpace: 'pre-line' }}>{f.a}</p></details>)}</div></div>
+}

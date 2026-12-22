@@ -1,3 +1,4 @@
-export const metadata = { title: "Terms" }
-const html = "<main class=\"pad\"><h1>Terms and conditions</h1><p class=\"note\">Not written yet. It needs the business name and address, ordering, payment, delivery, cancellation and complaints terms.</p></main>"
-export default function Page() { return <div dangerouslySetInnerHTML={{ __html: html }} /> }
+import Prose from '../Prose'
+import { getContent } from '@/lib/site'
+export const metadata = { title: 'Terms' }
+export default async function Page() { return <main className="pad"><h1>Terms and conditions</h1><Prose text={(await getContent()).terms_body} /></main> }

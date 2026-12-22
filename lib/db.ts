@@ -2,7 +2,7 @@ import { createClient } from '@supabase/supabase-js'
 import { SUPABASE_URL, SUPABASE_KEY } from './config'
 export const supabase = SUPABASE_URL && SUPABASE_KEY ? createClient(SUPABASE_URL, SUPABASE_KEY) : null
 
-export type Product = { id: string; slug: string; name: string; category: string; description: string; price_pence: number; image_url: string; sizes: string[] }
+export type Product = { id: string; slug: string; name: string; category: string; description: string; price_pence: number; image_url: string; sizes: string[]; featured?: boolean }
 const sizes = ['8','10','12','14','16','18','20']
 // Shown only until Supabase is connected
 const demo: Product[] = [['spiral-dress','The spiral dress','Dresses',24500,'spiral'],['stripe-bodice','The stripe bodice','Sets',19500,'stripe'],['winter-layer','The winter layer','Layers',38000,'layer']]
