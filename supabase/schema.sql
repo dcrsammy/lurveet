@@ -47,3 +47,10 @@ insert into products (slug,name,category,price_pence,image_url) values
  ('spiral-dress','The spiral dress','Dresses',24500,'/img/spiral.jpg'),
  ('stripe-bodice','The stripe bodice','Sets',19500,'/img/stripe.jpg'),
  ('winter-layer','The winter layer','Layers',38000,'/img/layer.jpg');
+
+-- Table permissions (newer Supabase projects don't grant these automatically). Row rules above still apply.
+grant select on products to anon;
+grant select, insert, update on products to authenticated;
+grant select on profiles to authenticated;
+grant select, update on orders to authenticated;
+grant all on products, profiles, orders to service_role;
