@@ -41,6 +41,7 @@ export function merge(data: unknown): Content {
     if (k === 'faq') { if (Array.isArray(v)) out[k] = v }
     else if (typeof v === 'string') out[k] = v
   }
+  for (const k of ['instagram', 'tiktok']) if (!/^https:\/\//i.test(out[k] as string)) out[k] = ''
   return out as Content
 }
 export const deliveryPence = (c: Content) => {

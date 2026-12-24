@@ -1,11 +1,13 @@
 import { createClient } from '@supabase/supabase-js'
 import Stripe from 'stripe'
+import { allowed } from '@/lib/limit'
 import { merge, deliveryPence } from '../../../lib/content'
 import { SUPABASE_URL as url, SITE_URL as site } from '../../../lib/config'
 
 export async function POST(req: Request) {
   const { SUPABASE_SERVICE_ROLE_KEY: service, STRIPE_SECRET_KEY: sk } = process.env
   if (!service || !sk) return Response.json({ error: 'Checkout is not connected yet.' }, { status: 503 })
+  if (!(await allowed(req))) return Response.json({ error: 'Too many attempts. Wait a minute and try again.' }, { status: 429 })
   const body = await req.json().catch(() => null) as { lines?: { slug: string; size: string; q: number }[] } | null
   const lines = body?.lines
   if (!Array.isArray(lines) || !lines.length || lines.length > 30) return Response.json({ error: 'Your bag is empty.' }, { status: 400 })
