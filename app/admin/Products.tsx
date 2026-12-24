@@ -25,7 +25,7 @@ export default function Products({ products, setMsg, load }: { products: P[]; se
   }
   const toggle = async (p: P) => { const r = await db.from('products').update({ active: !p.active }).eq('id', p.id); setMsg(r.error?.message ?? 'Saved.'); load() }
   const fields = (p?: P) => <>
-    <label>Name<input name="name" defaultValue={p?.name} required /></label><label>Category<input name="category" defaultValue={p?.category ?? 'Dresses'} required /></label>
+    <label>Name<input name="name" defaultValue={p?.name} required /></label><label>Category (Women or Men)<input name="category" defaultValue={p?.category ?? 'Women'} required /></label>
     <label>Price in pounds<input name="price" type="number" step="0.01" min="0.30" defaultValue={p ? p.price_pence / 100 : ''} required /></label>
     <label>Sizes, separated by commas<input name="sizes" defaultValue={p?.sizes.join(',') ?? '8,10,12,14,16,18,20'} required /></label>
     <label>Description<textarea name="description" rows={4} defaultValue={p?.description} /></label>

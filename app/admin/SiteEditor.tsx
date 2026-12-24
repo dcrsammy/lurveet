@@ -7,6 +7,7 @@ type Key = Exclude<keyof Content, 'faq'>
 type Field = [Key, string, ('area' | 'image')?]
 const groups: [string, Field[]][] = [
   ['Home page', [['announcement', 'Announcement bar (leave empty to hide)'], ['hero_title', 'Headline'], ['hero_text', 'Text under the headline', 'area'], ['hero_button', 'Main button'], ['hero_button_2', 'Second button'], ['hero_image', 'Main photo', 'image'], ['marquee', 'Moving line'], ['products_heading', 'Products heading'], ['quote', 'Quote (leave empty to hide)', 'area'], ['footer_line', 'Line in the footer']]],
+  ['New home page (preview)', [['film_her', 'Opening photo: her', 'image'], ['film_him', 'Opening photo: him', 'image'], ['moment1_name', 'First choice'], ['moment1_line', 'Its line'], ['moment1_pieces', 'Its pieces: product names separated by commas'], ['moment2_name', 'Second choice'], ['moment2_line', 'Its line'], ['moment2_pieces', 'Its pieces'], ['cloth_title', 'Fabric heading'], ['cloth_line', 'Fabric line'], ['cloth_image_1', 'Fabric photo 1', 'image'], ['cloth_image_2', 'Fabric photo 2', 'image']]],
   ['About page', [['about_title', 'Title'], ['about_body', 'Story', 'area'], ['about_image', 'Photo', 'image']]],
   ['Contact and social', [['contact_body', 'Introduction', 'area'], ['email', 'Email'], ['phone', 'Phone'], ['whatsapp', 'WhatsApp number with country code'], ['instagram', 'Instagram link (https://...)'], ['tiktok', 'TikTok link (https://...)']]],
   ['Delivery and returns', [['delivery_pounds', 'UK delivery fee in pounds (0 for free)'], ['delivery_body', 'Page text', 'area']]],
