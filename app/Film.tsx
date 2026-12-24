@@ -2,16 +2,11 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { gbp, type Product } from '@/lib/db'
-import { useBag } from '@/lib/bag'
+import Spiral from './Spiral'
 import type { Content } from '@/lib/content'
 
-// The Lurveet spiral, drawn as you scroll
-const spiral = Array.from({ length: 700 }, (_, i) => { const a = i / 699 * 10 * Math.PI, r = 2 + a * 1.55; return `${(50 + r * Math.cos(a)).toFixed(2)},${(50 + r * Math.sin(a)).toFixed(2)}` }).join(' ')
-const Spiral = ({ className }: { className: string }) => <svg className={className} viewBox="0 0 100 100" aria-hidden="true"><polyline points={spiral} pathLength={1} /></svg>
-
 export default function Film({ items, c }: { items: Product[]; c: Content }) {
-  const root = useRef<HTMLDivElement>(null); const [pick, setPick] = useState(0); const [menu, setMenu] = useState(false)
-  const count = useBag().reduce((s, l) => s + l.q, 0)
+  const root = useRef<HTMLDivElement>(null); const [pick, setPick] = useState(0)
 
   useEffect(() => {
     const el = root.current!; let raf = 0
@@ -22,7 +17,6 @@ export default function Film({ items, c }: { items: Product[]; c: Content }) {
         const p = b.dataset.scroll === 'hero' ? -r.top / (r.height - h) : (h - r.top) / (r.height + h)
         b.style.setProperty('--p', String(Math.min(1, Math.max(0, p))))
       })
-      el.classList.toggle('solid', scrollY > innerHeight * 1.4)
       raf = 0
     }
     const on = () => { raf ||= requestAnimationFrame(tick) }
@@ -40,15 +34,7 @@ export default function Film({ items, c }: { items: Product[]; c: Content }) {
   const choose = (i: number) => { setPick(i); document.getElementById('moments')?.scrollIntoView({ behavior: 'smooth' }) }
 
   return <div className="film" ref={root}>
-    <header>
-      <button type="button" onClick={() => setMenu(true)}>Menu</button>
-      <Link href="/preview" className="mark">Lurveet</Link>
-      <span><Link href="/account">Account</Link><Link href="/bag">Bag ({count})</Link></span>
-    </header>
-    {menu && <div className="sheet" role="dialog" aria-label="Menu"><button type="button" onClick={() => setMenu(false)}>Close</button>
-      {[['Shop', '/shop'], ['About', '/about'], ['Questions', '/faq'], ['Size guide', '/size-guide'], ['Contact', '/contact'], ['Account', '/account']].map(([t, h]) => <Link key={h} href={h}>{t}</Link>)}</div>}
-
-    <section className="open" data-scroll="hero">
+    <section className="open" data-scroll="hero" data-hero>
       <div className="stage">
         <div className="pair"><img src={c.film_her} alt="Woman wearing African print" /><img src={c.film_him} alt="Man wearing an African print shirt" /></div>
         <Spiral className="draw" />

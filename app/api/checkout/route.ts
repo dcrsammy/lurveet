@@ -36,6 +36,8 @@ export async function POST(req: Request) {
   try {
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
+      // Carry the Lurveet look onto Stripe's payment page: ivory, square edges, deep brown
+      branding_settings: { display_name: 'Lurveet', background_color: '#f7f2ec', button_color: '#452a14', border_style: 'rectangular', font_family: 'lora' },
       customer_email: user?.email,
       line_items: items.map(i => ({ quantity: i.q, price_data: { currency: 'gbp', unit_amount: i.price_pence, product_data: { name: `${i.name}, size ${i.size}` } } })),
       shipping_address_collection: { allowed_countries: ['GB'] },
