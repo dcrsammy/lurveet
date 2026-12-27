@@ -6,7 +6,6 @@ const fail = (error: string, status: number) => Response.json({ error }, { statu
 
 export async function POST(req: Request) {
   const { db, user } = await userFrom(req)
-  if (!db) return fail('The server is missing its database key.', 503)
   if (!user || !(await db.from('profiles').select('is_admin').eq('id', user.id).single()).data?.is_admin) return fail('Admin sign in required.', 403)
   const b = await req.json().catch(() => null) as { id?: string; action?: string; tracking_number?: string; tracking_url?: string } | null
   if (!b?.id || !b.action) return fail('Nothing to do.', 400)

@@ -1,11 +1,15 @@
-const supabase = 'https://ethetnxftevngsrdousr.supabase.co'
+import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare'
+
+// Lets `npm run dev` use the D1 database (a local copy) like the live site does.
+initOpenNextCloudflareForDev()
+
 const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  `img-src 'self' data: ${supabase}`,
-  `connect-src 'self' ${supabase}`,
+  "img-src 'self' data:",
+  "connect-src 'self'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

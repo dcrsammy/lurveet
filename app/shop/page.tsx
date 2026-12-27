@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Cards from '../Cards'
-import { getProducts } from '@/lib/db'
+import { getProducts } from '@/lib/products'
 import { getContent } from '@/lib/site'
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Shop' }

@@ -1,17 +1,17 @@
-import { createClient } from '@supabase/supabase-js'
 import Stripe from 'stripe'
 import { allowed } from '@/lib/limit'
 import { merge, deliveryPence } from '../../../lib/content'
-import { SUPABASE_URL as url, SITE_URL as site } from '../../../lib/config'
+import { SITE_URL as site } from '../../../lib/config'
+import { userFrom } from '../../../lib/server'
 
 export async function POST(req: Request) {
-  const { SUPABASE_SERVICE_ROLE_KEY: service, STRIPE_SECRET_KEY: sk } = process.env
-  if (!service || !sk) return Response.json({ error: 'Checkout is not connected yet.' }, { status: 503 })
+  const { STRIPE_SECRET_KEY: sk } = process.env
+  if (!sk) return Response.json({ error: 'Checkout is not connected yet.' }, { status: 503 })
   if (!(await allowed(req))) return Response.json({ error: 'Too many attempts. Wait a minute and try again.' }, { status: 429 })
   const body = await req.json().catch(() => null) as { lines?: { slug: string; size: string; q: number }[] } | null
   const lines = body?.lines
   if (!Array.isArray(lines) || !lines.length || lines.length > 30) return Response.json({ error: 'Your bag is empty.' }, { status: 400 })
-  const db = createClient(url, service, { auth: { persistSession: false } })
+  const { db, user } = await userFrom(req)
 
   // Prices always come from the database, never from the browser
   const { data: products, error } = await db.from('products').select('slug,name,price_pence,sizes').eq('active', true).in('slug', lines.map(l => String(l?.slug)))
@@ -23,8 +23,6 @@ export async function POST(req: Request) {
       return Response.json({ error: 'Something in your bag is no longer available. Remove it and try again.' }, { status: 400 })
     items.push({ slug: p.slug, name: p.name, size: l.size, q: l.q, price_pence: p.price_pence })
   }
-  const token = req.headers.get('authorization')?.replace('Bearer ', '')
-  const user = token ? (await db.auth.getUser(token)).data.user : null
   const saved = await db.from('site').select('data').eq('id', 1).maybeSingle()
   const delivery = deliveryPence(merge(saved.data?.data))
   const total = items.reduce((s, i) => s + i.q * i.price_pence, delivery)

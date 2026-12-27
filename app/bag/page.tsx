@@ -1,5 +1,6 @@
 import BagView from './BagView'
-import { getProducts, gbp } from '@/lib/db'
+import { getProducts } from '@/lib/products'
+import { gbp } from '@/lib/db'
 import { getContent } from '@/lib/site'
 import { deliveryPence } from '@/lib/content'
 export const dynamic = 'force-dynamic'
