@@ -1,4 +1,4 @@
-import { getProducts } from '@/lib/db'
+import { getProducts } from '@/lib/products'
 import { getContent } from '@/lib/site'
 import Film from './Film'
 import './film.css'

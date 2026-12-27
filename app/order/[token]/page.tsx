@@ -7,8 +7,8 @@ export const metadata = { title: 'Your order', robots: { index: false }, referre
 
 // The long random token in the address is the key, so no sign in is needed. No address or email is shown.
 export default async function Page({ params }: { params: Promise<{ token: string }> }) {
-  const { token } = await params; const db = serviceDb()
-  if (!db || !/^[0-9a-f-]{36}$/i.test(token)) notFound()
+  const { token } = await params; const db = await serviceDb()
+  if (!/^[0-9a-f-]{36}$/i.test(token)) notFound()
   const { data: o } = await db.from('orders').select('*').eq('token', token).neq('status', 'pending').maybeSingle()
   if (!o) notFound()
   const at = steps.indexOf(o.status)

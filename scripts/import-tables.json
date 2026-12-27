@@ -1,0 +1,10 @@
+{
+  "tables": [
+    { "name": "auth.users", "auth": true, "target": "auth_users" },
+    { "name": "profiles" },
+    { "name": "products" },
+    { "name": "orders" },
+    { "name": "site" }
+  ],
+  "buckets": ["products"]
+}

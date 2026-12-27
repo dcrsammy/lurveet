@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import Cards from '../../Cards'
-import { getProducts, gbp } from '@/lib/db'
+import { getProducts } from '@/lib/products'
+import { gbp } from '@/lib/db'
 import Buy from './Buy'
 export const dynamic = 'force-dynamic'
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

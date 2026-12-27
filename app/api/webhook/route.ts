@@ -1,11 +1,10 @@
-import { createClient } from '@supabase/supabase-js'
 import Stripe from 'stripe'
 import { send, confirmation } from '../../../lib/email'
-import { SUPABASE_URL as url } from '../../../lib/config'
+import { serviceDb } from '../../../lib/server'
 
 export async function POST(req: Request) {
-  const { SUPABASE_SERVICE_ROLE_KEY: service, STRIPE_SECRET_KEY: sk, STRIPE_WEBHOOK_SECRET: wh, SHOP_EMAIL } = process.env
-  if (!service || !sk || !wh) return new Response('Not configured', { status: 503 })
+  const { STRIPE_SECRET_KEY: sk, STRIPE_WEBHOOK_SECRET: wh, SHOP_EMAIL } = process.env
+  if (!sk || !wh) return new Response('Not configured', { status: 503 })
   const stripe = new Stripe(sk, { httpClient: Stripe.createFetchHttpClient() })
   let event: Stripe.Event
   try {
@@ -15,7 +14,7 @@ export async function POST(req: Request) {
   if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
     const s = event.data.object as Stripe.Checkout.Session
     if (s.payment_status === 'paid') {
-      const db = createClient(url, service, { auth: { persistSession: false } })
+      const db = await serviceDb()
       // Only a pending order can become paid, so repeat deliveries do nothing
       const { data, error } = await db.from('orders').update({ status: 'paid', email: s.customer_details?.email, shipping: s.collected_information?.shipping_details ?? null })
         .eq('id', s.metadata?.order_id ?? '').eq('status', 'pending').select('*')
